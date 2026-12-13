@@ -2,460 +2,623 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Мой уютный уголок с Lily</title>
 
 <style>
 :root {
-  --bg: #f8edf1;
-  --card: #fffafd;
-  --text: #674b58;
-  --accent: #c77e9b;
-  --soft: #f3dce6;
-  --border: #eedce4;
+  --bg:#f8edf2;
+  --panel:#fffafd;
+  --text:#694c5c;
+  --accent:#ca83a1;
+  --soft:#f3dce7;
+  --border:#eedce5;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Georgia, serif;
-  transition: .3s;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Georgia,serif;
+  font-size:17px;
+  min-height:100vh;
+  transition:background .3s;
 }
 
-button, input, textarea, select {
-  font-family: inherit;
-}
-
-header {
-  text-align: center;
-  padding: 30px 15px 20px;
-}
-
-header h1 {
-  font-size: clamp(25px, 5vw, 39px);
-  margin: 8px 0;
-}
-
-header p {
-  opacity: .75;
-}
-
-.hero {
-  max-width: 760px;
-  margin: auto;
-  padding: 0 15px;
-}
-
-.hero img {
-  width: 100%;
-  height: 210px;
-  object-fit: cover;
-  border-radius: 25px;
-  display: block;
-}
-
-.container {
-  max-width: 760px;
-  padding: 15px;
-  margin: auto;
-}
-
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 23px;
-  padding: 24px;
-  margin: 16px 0;
-  box-shadow: 0 7px 25px #7353650b;
-}
-
-.center {
-  text-align: center;
-}
-
-h2 {
-  font-size: 24px;
-}
-
-h3 {
-  font-size: 19px;
-}
+button,input,textarea { font:inherit; }
 
 button {
-  background: var(--accent);
-  color: white;
-  border: 0;
-  padding: 12px 18px;
-  margin: 5px 3px;
-  border-radius: 13px;
-  cursor: pointer;
-  font-size: 15px;
-  transition: .2s;
+  border:0;
+  background:var(--accent);
+  color:white;
+  padding:15px 20px;
+  border-radius:15px;
+  cursor:pointer;
+  font-size:17px;
+  transition:.2s;
 }
 
-button:hover {
-  opacity: .83;
-  transform: translateY(-1px);
-}
+button:hover { filter:brightness(.96); }
+button:active { transform:scale(.97); }
 
 .secondary {
-  background: var(--soft);
-  color: var(--text);
+  background:var(--soft);
+  color:var(--text);
 }
 
-.danger {
-  background: #b86d78;
-}
+.danger { background:#bd7788; }
 
-textarea, input {
-  width: 100%;
-  background: var(--card);
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 14px;
-  border-radius: 13px;
-  margin: 8px 0;
-  font-size: 16px;
-  outline: none;
+input,textarea {
+  display:block;
+  width:100%;
+  padding:17px;
+  margin:12px 0;
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:var(--text);
+  border-radius:15px;
+  outline:none;
+  font-size:17px;
 }
 
 textarea {
-  min-height: 170px;
-  resize: vertical;
-  line-height: 1.6;
+  min-height:190px;
+  resize:vertical;
+  line-height:1.7;
 }
 
-input:focus, textarea:focus {
-  border-color: var(--accent);
+input:focus,textarea:focus {
+  border-color:var(--accent);
 }
 
-.hidden {
-  display: none !important;
+.layout {
+  display:flex;
+  min-height:100vh;
 }
 
-.menu {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin-top: 20px;
+.sidebar {
+  width:275px;
+  flex-shrink:0;
+  background:var(--panel);
+  border-right:1px solid var(--border);
+  padding:25px 19px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:15px;
 }
 
-.menu button {
-  min-height: 105px;
-  font-size: 17px;
-  border-radius: 18px;
+.avatar {
+  width:170px;
+  height:170px;
+  border-radius:50%;
+  overflow:hidden;
+  background:linear-gradient(145deg,#fff,#f3dce7);
+  border:5px solid white;
+  box-shadow:0 6px 25px #bd8da133;
+  display:grid;
+  place-items:center;
 }
 
-.menu button span {
-  display: block;
-  font-size: 28px;
-  margin-bottom: 8px;
+.avatar svg {
+  width:100%;
+  height:100%;
+}
+
+.brand {
+  text-align:center;
+}
+
+.brand h1 {
+  font-size:29px;
+  margin:8px 0;
+}
+
+.brand p {
+  font-size:14px;
+  opacity:.7;
+  margin:5px;
+}
+
+.nav {
+  display:grid;
+  width:100%;
+  gap:10px;
+  margin-top:15px;
+}
+
+.nav button {
+  text-align:left;
+  width:100%;
+  background:transparent;
+  color:var(--text);
+  border:1px solid transparent;
+}
+
+.nav button:hover,
+.nav button.active {
+  background:var(--soft);
+  border-color:var(--border);
+}
+
+.sidebar-bottom {
+  margin-top:auto;
+  text-align:center;
+  font-size:13px;
+  opacity:.65;
+  padding-top:20px;
+}
+
+main {
+  flex:1;
+  min-width:0;
+  padding:35px;
+}
+
+.content {
+  max-width:950px;
+  margin:auto;
+}
+
+.top-title {
+  font-size:34px;
+  margin:0 0 10px;
+}
+
+.subtitle {
+  opacity:.75;
+  line-height:1.6;
+}
+
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:30px;
+  margin:20px 0;
+  box-shadow:0 7px 25px #7353650a;
+}
+
+.welcome {
+  padding:40px 30px;
+  text-align:center;
+}
+
+.welcome h2 {
+  font-size:30px;
+}
+
+.welcome p {
+  line-height:1.7;
+}
+
+.menu-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:17px;
+  margin-top:30px;
+}
+
+.big-button {
+  min-height:145px;
+  border-radius:20px;
+  font-size:20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:13px;
+}
+
+.big-button span {
+  font-size:35px;
 }
 
 .entry {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  padding: 17px;
-  border-radius: 17px;
-  margin: 12px 0;
-  overflow-wrap: anywhere;
+  padding:20px;
+  border:1px solid var(--border);
+  background:var(--bg);
+  border-radius:18px;
+  margin:15px 0;
+  overflow-wrap:anywhere;
 }
 
 .entry p {
-  white-space: pre-wrap;
-  line-height: 1.7;
+  white-space:pre-wrap;
+  line-height:1.8;
 }
 
 .entry small {
-  opacity: .65;
+  opacity:.65;
 }
 
-.entry-actions {
-  margin-top: 12px;
+.entry button {
+  margin-top:12px;
 }
 
-.theme-preview {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  background: var(--bg);
-  padding: 12px;
-  border-radius: 15px;
-  margin: 12px 0;
+.theme-row {
+  border:1px solid var(--border);
+  background:var(--bg);
+  border-radius:17px;
+  padding:17px;
+  margin:13px 0;
+  display:flex;
+  align-items:center;
+  gap:15px;
 }
 
-.theme-preview img {
-  width: 95px;
-  height: 75px;
-  object-fit: cover;
-  border-radius: 12px;
+.color-dot {
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  flex-shrink:0;
 }
 
-.theme-preview div {
-  flex: 1;
+.theme-row div:nth-child(2) { flex:1; }
+
+.theme-row p {
+  font-size:14px;
+  opacity:.7;
 }
 
-.theme-preview p {
-  font-size: 13px;
-  opacity: .7;
-}
+.hidden { display:none !important; }
 
-.theme-preview button {
-  font-size: 12px;
-}
-
-.separator {
-  border: 0;
-  border-top: 1px solid var(--border);
-  margin: 23px 0;
+.back {
+  margin-bottom:15px;
 }
 
 footer {
-  text-align: center;
-  padding: 30px 15px;
-  opacity: .7;
+  text-align:center;
+  padding:30px;
+  opacity:.65;
 }
 
-@media(max-width: 450px) {
-  .card {
-    padding: 19px;
+@media(max-width:750px) {
+  .layout { flex-direction:column; }
+
+  .sidebar {
+    width:100%;
+    padding:13px;
+    flex-direction:row;
+    justify-content:space-between;
+    align-items:center;
+    border-right:0;
+    border-bottom:1px solid var(--border);
+    gap:10px;
   }
-  .theme-preview {
-    flex-wrap: wrap;
+
+  .avatar {
+    width:65px;
+    height:65px;
+    border-width:3px;
   }
+
+  .brand { text-align:left; }
+  .brand h1 { font-size:21px; }
+  .brand p { font-size:11px; }
+
+  .sidebar .nav {
+    display:flex;
+    width:auto;
+    margin:0;
+    gap:3px;
+  }
+
+  .nav button {
+    width:auto;
+    padding:10px;
+    font-size:19px;
+    text-align:center;
+  }
+
+  .nav button .nav-label { display:none; }
+  .sidebar-bottom { display:none; }
+
+  main { padding:18px 13px; }
+
+  .top-title { font-size:27px; }
+
+  .card { padding:21px; }
+
+  .welcome { padding:25px 17px; }
+
+  .menu-grid { gap:10px; }
+
+  .big-button {
+    min-height:115px;
+    font-size:16px;
+    padding:12px;
+  }
+
+  .big-button span { font-size:29px; }
+}
+
+@media(max-width:380px) {
+  .menu-grid { grid-template-columns:1fr; }
+  .sidebar .nav button { padding:8px; }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <h1>♡ Мой уютный уголок с Lily ♡</h1>
-  <p>Место, где можно быть собой...</p>
-</header>
+<div class="layout">
 
-<div class="hero">
-  <img id="heroImage"
-    src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1200"
-    alt="Нежные цветы">
-</div>
+<!-- БОКОВАЯ ПАНЕЛЬ -->
 
-<main class="container">
+<aside class="sidebar">
+
+  <div class="avatar">
+    <!-- Встроенная иллюстрация белой лилии -->
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="petal" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset="0.7" stop-color="#fffafa"/>
+          <stop offset="1" stop-color="#eacbd8"/>
+        </linearGradient>
+        <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#9fbd91"/>
+          <stop offset="1" stop-color="#527e64"/>
+        </linearGradient>
+      </defs>
+
+      <circle cx="100" cy="100" r="100" fill="#f7e9ef"/>
+
+      <path d="M100 185 Q96 135 105 85"
+        fill="none" stroke="#688b65" stroke-width="5"/>
+
+      <path d="M101 150 Q50 112 32 135 Q62 155 101 150"
+        fill="url(#leaf)" stroke="#668566"/>
+
+      <path d="M103 130 Q148 93 170 115 Q143 143 103 130"
+        fill="url(#leaf)" stroke="#668566"/>
+
+      <g transform="translate(103 84)">
+        <path d="M0 0 Q-61 -38 -44 -78 Q-7 -61 0 0"
+          fill="url(#petal)" stroke="#e4cad7" stroke-width="1.5"/>
+
+        <path d="M0 0 Q-40 -69 0 -89 Q29 -56 0 0"
+          fill="url(#petal)" stroke="#e4cad7" stroke-width="1.5"/>
+
+        <path d="M0 0 Q37 -70 57 -46 Q49 -8 0 0"
+          fill="url(#petal)" stroke="#e4cad7" stroke-width="1.5"/>
+
+        <path d="M0 0 Q69 -11 60 28 Q27 44 0 0"
+          fill="url(#petal)" stroke="#e4cad7" stroke-width="1.5"/>
+
+        <path d="M0 0 Q38 65 -1 78 Q-29 49 0 0"
+          fill="url(#petal)" stroke="#e4cad7" stroke-width="1.5"/>
+
+        <path d="M0 0 Q-66 37 -66 -3 Q-45 -34 0 0"
+          fill="url(#petal)" stroke="#e4cad7" stroke-width="1.5"/>
+
+        <circle cx="0" cy="0" r="8" fill="#d7a75d"/>
+
+        <path d="M0 0 L-8 -22 M0 0 L13 -22 M0 0 L23 -11"
+          stroke="#c18d4f" stroke-width="2.5"
+          stroke-linecap="round"/>
+        <circle cx="-8" cy="-22" r="3" fill="#d6a354"/>
+        <circle cx="13" cy="-22" r="3" fill="#d6a354"/>
+        <circle cx="23" cy="-11" r="3" fill="#d6a354"/>
+      </g>
+
+      <g fill="#fff">
+        <circle cx="35" cy="40" r="3"/>
+        <circle cx="160" cy="47" r="2.5"/>
+        <circle cx="43" cy="160" r="2"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="brand">
+    <h1>♡ Lily ♡</h1>
+    <p>Мой уютный уголок</p>
+  </div>
+
+  <nav class="nav">
+    <button class="active" onclick="showPage('home',this)">
+      🏠 <span class="nav-label">Главная</span>
+    </button>
+    <button onclick="showPage('diary',this)">
+      📔 <span class="nav-label">Дневник</span>
+    </button>
+    <button onclick="showPage('notes',this)">
+      📝 <span class="nav-label">Заметки</span>
+    </button>
+    <button onclick="showPage('dreams',this)">
+      ✨ <span class="nav-label">Мечты</span>
+    </button>
+    <button onclick="showPage('settings',this)">
+      ⚙️ <span class="nav-label">Настройки</span>
+      </button>
+  </nav>
+
+  <div class="sidebar-bottom">
+    Сделано с любовью ♡
+  </div>
+
+</aside>
+
+<!-- ОСНОВНАЯ ЧАСТЬ -->
+
+<main>
+<div class="content">
 
 <!-- ГЛАВНАЯ -->
 
-<section id="home" class="card center">
-  <h2>Добро пожаловать! 🌷</h2>
-  <p>Здесь только твои мысли, мечты и маленькие секреты.</p>
+<section id="home">
+  <h1 class="top-title">Мой уютный уголок 🌷</h1>
+  <p class="subtitle">
+    Здесь можно отдохнуть, записать свои мысли и просто побыть собой.
+  </p>
 
-  <div class="menu">
-    <button onclick="showPage('diary')">
-      <span>📔</span>
-      Личный дневник
-    </button>
+  <div class="card welcome">
+    <h2>Добро пожаловать в Lily ♡</h2>
+    <p>
+      Это твой маленький мир.
+      Здесь никто не торопит тебя.
+      Пиши, мечтай, планируй и сохраняй воспоминания.
+    </p>
 
-    <button onclick="showPage('notes')">
-      <span>📝</span>
-      Мои заметки
-    </button>
-
-    <button onclick="showPage('dreams')">
-      <span>✨</span>
-      Мои мечты
-    </button>
-
-    <button onclick="showPage('settings')">
-      <span>🎨</span>
-      Настройки
+    <div class="menu-grid">
+      <button class="big-button" onclick="showPage('diary')">
+        <span>📔</span>
+        Личный дневник
       </button>
+
+      <button class="big-button secondary" onclick="showPage('notes')">
+        <span>📝</span>
+        Мои заметки
+      </button>
+
+      <button class="big-button secondary" onclick="showPage('dreams')">
+        <span>✨</span>
+        Мои мечты
+      </button>
+
+      <button class="big-button" onclick="showPage('settings')">
+        <span>🎨</span>
+        Оформление
+      </button>
+    </div>
   </div>
 </section>
 
 <!-- ДНЕВНИК -->
 
-<section id="diary" class="card hidden">
-  <button class="secondary" onclick="showPage('home')">← Назад</button>
+<section id="diary" class="hidden">
+  <button class="secondary back" onclick="showPage('home')">← Главная</button>
 
-  <h2>📔 Мой личный дневник</h2>
-  <p>Здесь можно писать всё, что у тебя на душе. Никто не будет тебя осуждать. ♡</p>
+  <div class="card">
+    <h1 class="top-title">📔 Личный дневник</h1>
+    <p>Только твои мысли, чувства и воспоминания.</p>
 
-  <div id="diaryLock">
-    <h3>🔒 Твой личный уголок</h3>
-    <p id="passwordHint">Придумай пароль, чтобы создать свой дневник.</p>
+    <div id="diaryLock">
+      <h3>🔒 Вход в дневник</h3>
+      <p id="passwordHint">Придумай свой пароль при первом входе.</p>
+      <input id="diaryPassword" type="password"
+        placeholder="Введи пароль">
+      <button onclick="unlockDiary()">Открыть дневник ♡</button>
+      <p id="lockMessage"></p>
+    </div>
 
-    <input id="diaryPassword" type="password"
-      placeholder="Твой пароль">
+    <div id="diaryContent" class="hidden">
+      <hr>
+      <h2>О чём ты хочешь рассказать?</h2>
 
-    <button onclick="unlockDiary()">Открыть дневник</button>
-    <p id="lockMessage"></p>
-  </div>
+      <input id="diaryTitle" placeholder="Название записи">
+      <textarea id="diaryText"
+        placeholder="Дорогой дневник... Сегодня я чувствую..."></textarea>
 
-  <div id="diaryContent" class="hidden">
-    <hr class="separator">
+      <button onclick="saveDiary()">Сохранить запись ♡</button>
 
-    <h3>Как прошёл твой день? 💗</h3>
+      <h2>Мои воспоминания</h2>
+      <div id="diaryEntries"></div>
 
-    <input id="diaryTitle"
-      placeholder="Название записи">
-
-    <textarea id="diaryText"
-      placeholder="Дорогой дневник... Сегодня я хочу рассказать..."></textarea>
-
-    <button onclick="saveDiary()">Сохранить запись ♡</button>
-
-    <hr class="separator">
-
-    <h3>Мои воспоминания</h3>
-    <div id="diaryEntries"></div>
-
-    <hr class="separator">
-
-    <button class="secondary" onclick="changePassword()">
-      🔑 Изменить пароль
-    </button>
-
-    <button class="secondary" onclick="lockDiary()">
-      🔒 Закрыть дневник
-    </button>
+      <button class="secondary" onclick="lockDiary()">Закрыть дневник 🔒</button>
+      <button class="secondary" onclick="changePassword()">Изменить пароль</button>
+    </div>
   </div>
 </section>
 
 <!-- ЗАМЕТКИ -->
 
-<section id="notes" class="card hidden">
-  <button class="secondary" onclick="showPage('home')">← Назад</button>
+<section id="notes" class="hidden">
+  <button class="secondary back" onclick="showPage('home')">← Главная</button>
 
-  <h2>📝 Мои заметки</h2>
-  <p>Всё, что нужно запомнить, можно оставить здесь.</p>
+  <div class="card">
+    <h1 class="top-title">📝 Мои заметки</h1>
+    <p>Твои планы, дела и важные мелочи.</p>
 
-  <input id="noteTitle" placeholder="Название заметки">
+    <input id="noteTitle" placeholder="Название заметки">
+    <textarea id="noteText"
+      placeholder="Что нужно сделать? Что не забыть?"></textarea>
 
-  <textarea id="noteText"
-    placeholder="Что нужно сделать? Что нельзя забыть?"></textarea>
+    <button onclick="saveNote()">Добавить заметку +</button>
 
-  <button onclick="saveNote()">Добавить заметку +</button>
-
-  <hr class="separator">
-
-  <h3>Мои записи</h3>
-  <div id="notesList"></div>
+    <h2>Список заметок</h2>
+    <div id="notesList"></div>
+  </div>
 </section>
 
 <!-- МЕЧТЫ -->
 
-<section id="dreams" class="card hidden">
-  <button class="secondary" onclick="showPage('home')">← Назад</button>
+<section id="dreams" class="hidden">
+  <button class="secondary back" onclick="showPage('home')">← Главная</button>
 
-  <h2>✨ Мои мечты</h2>
-  <p>Записывай всё, о чём мечтаешь. Большое и маленькое.</p>
+  <div class="card">
+    <h1 class="top-title">✨ Мои мечты</h1>
+    <p>Каждая мечта заслуживает своего места.</p>
 
-  <input id="dreamInput" placeholder="Моя мечта...">
-  <button onclick="saveDream()">Добавить мечту ♡</button>
+    <input id="dreamInput" placeholder="О чём ты мечтаешь?">
+    <button onclick="saveDream()">Сохранить мечту ♡</button>
 
-  <hr class="separator">
-
-  <div id="dreamList"></div>
+    <h2>Мой список мечт</h2>
+    <div id="dreamList"></div>
+  </div>
 </section>
 
 <!-- НАСТРОЙКИ -->
 
-<section id="settings" class="card hidden">
-  <button class="secondary" onclick="showPage('home')">← Назад</button>
+<section id="settings" class="hidden">
+  <button class="secondary back" onclick="showPage('home')">← Главная</button>
 
-  <h2>🎨 Настройки сайта</h2>
-  <p>Сделай свой уголок таким, каким хочешь его видеть.</p>
+  <div class="card">
+    <h1 class="top-title">🎨 Настройки Lily</h1>
+    <p>Выбери оформление, которое тебе нравится.</p>
 
-  <h3>🌸 Выбери тему</h3>
+    <h2>Основные темы</h2>
 
-  <div class="theme-preview">
-    <img
-      src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=300"
-      alt="Розовые цветы">
-    <div>
-      <strong>Мой розовый уголок</strong>
-      <p>Нежная розовая основная тема.</p>
+    <div class="theme-row">
+      <div class="color-dot" style="background:#e8b8cb"></div>
+      <div>
+        <strong>Мой розовый уголок</strong>
+        <p>Нежная розовая основная тема.</p>
+      </div>
       <button onclick="setTheme('pink')">Выбрать</button>
     </div>
-  </div>
 
-  <div class="theme-preview">
-    <img
-      src="https://images.unsplash.com/photo-1494972308805-463bc619d34e?w=300"
-      alt="Цветочная тема">
-    <div>
-      <strong>Lily Flowers</strong>
-      <p>Нежные лилии и светлое оформление.</p>
+    <div class="theme-row">
+      <div class="color-dot" style="background:#f5e3e8"></div>
+      <div>
+        <strong>Lily Flowers</strong>
+        <p>Белые лилии и светлые оттенки.</p>
+      </div>
       <button onclick="setTheme('lily')">Выбрать</button>
     </div>
+
+    <h2>Дополнительные цвета</h2>
+
+    <button class="secondary" onclick="setTheme('lavender')">💜 Сиреневый</button>
+    <button class="secondary" onclick="setTheme('green')">🌿 Зелёный</button>
+    <button class="secondary" onclick="setTheme('beige')">🤎 Бежевый</button>
+    <button class="secondary" onclick="setTheme('night')">🌙 Ночной</button>
+
+    <hr>
+
+    <h2>Свой цвет фона</h2>
+    <input type="color" id="wallpaper" value="#f8edf2">
+    <button onclick="changeWallpaper()">Сохранить фон</button>
+
+    <hr>
+
+    <h2>Название сайта</h2>
+    <input id="siteName" placeholder="Мой уютный уголок с Lily">
+    <button onclick="changeName()">Сохранить название</button>
   </div>
-
-  <hr class="separator">
-
-  <h3>🎨 Другие цвета</h3>
-
-  <button class="secondary" onclick="setTheme('lavender')">
-    💜 Сиреневый
-  </button>
-
-  <button class="secondary" onclick="setTheme('green')">
-    🌿 Зелёный
-  </button>
-
-  <button class="secondary" onclick="setTheme('beige')">
-    🤎 Бежевый
-  </button>
-
-  <button class="secondary" onclick="setTheme('night')">
-    🌙 Ночной
-  </button>
-
-  <hr class="separator">
-
-  <h3>🖼 Цвет фона</h3>
-  <input id="wallpaper" type="color" value="#f8edf1">
-  <button onclick="changeWallpaper()">Сохранить цвет фона</button>
-
-  <hr class="separator">
-
-  <h3>✍️ Название сайта</h3>
-  <input id="siteName" placeholder="Мой уютный уголок с Lily">
-  <button onclick="changeName()">Изменить название</button>
-
-  <hr class="separator">
-
-  <h3>🌷 Вернуть основную тему</h3>
-  <button class="secondary" onclick="setTheme('pink')">
-    Сбросить оформление
-  </button>
 </section>
-</main>
 
-<footer>
-  <p>♡ Мой уютный уголок с Lily ♡</p>
-  <small>Твои мысли. Твои мечты. Твой маленький мир.</small>
-</footer>
+</div>
+
+<footer>♡ Мой уютный уголок с Lily ♡</footer>
+</main>
+</div>
 
 <script>
-
-// НАВИГАЦИЯ
-
-function showPage(page) {
-  ['home','diary','notes','dreams','settings'].forEach(id => {
-    document.getElementById(id).classList.add('hidden');
-  });
-
-  document.getElementById(page).classList.remove('hidden');
-
-  if (page === 'notes') renderNotes();
-  if (page === 'dreams') renderDreams();
-}
-
-// ХРАНЕНИЕ
+const $ = id => document.getElementById(id);
 
 function getData(key) {
   try {
@@ -465,242 +628,340 @@ function getData(key) {
   }
 }
 
-function saveData(key, data) {
-  localStorage.setItem(key, JSON.stringify(data));
+function putData(key,value) {
+  localStorage.setItem(key,JSON.stringify(value));
+}
+
+function showPage(page,button) {
+  ['home','diary','notes','dreams','settings'].forEach(id => {
+    $(id).classList.add('hidden');
+  });
+
+  $(page).classList.remove('hidden');
+
+  document.querySelectorAll('.nav button').forEach(b =>
+    b.classList.remove('active')
+  );
+
+  if (button) button.classList.add('active');
+
+  if (page === 'notes') renderNotes();
+  if (page === 'dreams') renderDreams();
+
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
 // ДНЕВНИК
 
-let diaryUnlocked = false;
+let unlocked = false;
 
 function unlockDiary() {
-  const input = document.getElementById('diaryPassword');
-  const message = document.getElementById('lockMessage');
-  const password = input.value;
+  const password = $('diaryPassword').value;
 
   if (!password) {
-    message.textContent = 'Введи пароль 💗';
+    $('lockMessage').textContent = 'Введи пароль ♡';
     return;
   }
 
   const saved = localStorage.getItem('lilyPassword');
 
   if (!saved) {
-    localStorage.setItem('lilyPassword', password);
+    localStorage.setItem('lilyPassword',password);
     openDiary();
-  } else if (saved === password) {
+  } else if (password === saved) {
     openDiary();
   } else {
-    message.textContent = 'Пароль неправильный. Попробуй ещё раз.';
+    $('lockMessage').textContent = 'Пароль неверный. Попробуй ещё раз.';
   }
 
-  input.value = '';
+  $('diaryPassword').value = '';
 }
 
 function openDiary() {
-  diaryUnlocked = true;
-
-  document.getElementById('diaryLock').classList.add('hidden');
-  document.getElementById('diaryContent').classList.remove('hidden');
-
+  unlocked = true;
+  $('diaryLock').classList.add('hidden');
+  $('diaryContent').classList.remove('hidden');
   renderDiary();
 }
 
 function lockDiary() {
-  diaryUnlocked = false;
-
-  document.getElementById('diaryContent').classList.add('hidden');
-  document.getElementById('diaryLock').classList.remove('hidden');
-  document.getElementById('diaryPassword').value = '';
+  unlocked = false;
+  $('diaryContent').classList.add('hidden');
+  $('diaryLock').classList.remove('hidden');
 }
 
 function saveDiary() {
-  if (!diaryUnlocked) return;
+  if (!unlocked) return;
 
-  const title = document.getElementById('diaryTitle').value.trim();
-  const text = document.getElementById('diaryText').value.trim();
+  const title = $('diaryTitle').value.trim();
+  const text = $('diaryText').value.trim();
 
-  if (!title && !text) {
-    alert('Напиши что-нибудь для своего дневника ♡');
-    return;
-  }
+  if (!title && !text) return alert('Напиши что-нибудь ♡');
 
   const entries = getData('lilyDiary');
 
   entries.unshift({
-    id: Date.now(),
-    title: title || 'Без названия',
-    text: text,
-    date: new Date().toLocaleString('ru-RU')
+    id:Date.now(),
+    title:title || 'Моя запись',
+    text,
+    date:new Date().toLocaleString('ru-RU')
   });
 
-  saveData('lilyDiary', entries);
+  putData('lilyDiary',entries);
 
-  document.getElementById('diaryTitle').value = '';
-  document.getElementById('diaryText').value = '';
+  $('diaryTitle').value = '';
+  $('diaryText').value = '';
 
   renderDiary();
 }
 
 function renderDiary() {
-  if (!diaryUnlocked) return;
+  if (!unlocked) return;
 
-  const list = document.getElementById('diaryEntries');
+  const list = $('diaryEntries');
   list.replaceChildren();
 
   getData('lilyDiary').forEach(entry => {
     const box = document.createElement('div');
     box.className = 'entry';
 
-    const title = document.createElement('h3');
-    title.textContent = '♡ ' + entry.title;
+    const h = document.createElement('h3');
+    h.textContent = '♡ ' + entry.title;
 
     const date = document.createElement('small');
     date.textContent = entry.date;
 
-    const content = document.createElement('p');
-    content.textContent = entry.text;
+    const p = document.createElement('p');
+    p.textContent = entry.text;
 
     const del = document.createElement('button');
     del.className = 'danger';
     del.textContent = 'Удалить';
 
     del.onclick = () => {
-      if (!diaryUnlocked) return;
-
-      if (confirm('Удалить эту запись?')) {
-        saveData('lilyDiary',
-          getData('lilyDiary').filter(item => item.id !== entry.id));
+      if (!unlocked) return;
+      if (confirm('Удалить запись?')) {
+        putData('lilyDiary',
+          getData('lilyDiary').filter(x => x.id !== entry.id));
         renderDiary();
       }
     };
 
-    box.append(title, date, content, del);
+    box.append(h,date,p,del);
     list.append(box);
   });
 
   if (!list.children.length) {
-    list.textContent = 'Пока здесь нет записей. Пусть первая появится сегодня ♡';
+    list.textContent = 'Пока нет записей. Это начало твоей истории ♡';
   }
 }
 
 function changePassword() {
-  if (!diaryUnlocked) return;
+  if (!unlocked) return;
 
-  const oldPassword = prompt('Введи старый пароль:');
-  if (oldPassword === null) return;
-
-  if (oldPassword !== localStorage.getItem('lilyPassword')) {
-    alert('Старый пароль неправильный.');
+  const old = prompt('Старый пароль:');
+  if (old === null) return;
+  if (old !== localStorage.getItem('lilyPassword')) {
+    alert('Неверный старый пароль.');
     return;
   }
 
-  const newPassword = prompt('Придумай новый пароль:');
+  const next = prompt('Новый пароль:');
 
-  if (!newPassword || !newPassword.trim()) {
-    alert('Пароль не изменён.');
-    return;
-  }
+  if (!next || !next.trim()) return;
 
-  localStorage.setItem('lilyPassword', newPassword);
-  alert('Пароль успешно изменён ♡');
+  localStorage.setItem('lilyPassword',next);
+  alert('Пароль изменён ♡');
 }
 
 // ЗАМЕТКИ
 
 function saveNote() {
-  soft: '#dcebdd',
-    border: '#d7e5d7',
-    image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1200'
-  },
+  const title = $('noteTitle').value.trim();
+  const text = $('noteText').value.trim();
 
-  beige: {
-    bg: '#f5efdf',
-    card: '#fffdf6',
-    text: '#6c583e',
-    accent: '#b89b6d',
-    soft: '#eae0ca',
-    border: '#e8ddc6',
-    image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1200'
-  },
+  if (!title && !text) return alert('Добавь текст заметки!');
 
-  night: {
-    bg: '#292735',
-    card: '#393646',
-    text: '#f4eaf5',
-    accent: '#a58ac7',
-    soft: '#50465f',
-    border: '#5a5068',
-    image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1200'
+  const notes = getData('lilyNotes');
+
+  notes.unshift({
+    id:Date.now(),
+    title:title || 'Заметка',
+    text,
+    date:new Date().toLocaleString('ru-RU')
+  });
+
+  putData('lilyNotes',notes);
+
+  $('noteTitle').value = '';
+  $('noteText').value = '';
+
+  renderNotes();
+}
+
+function renderNotes() {
+  const list = $('notesList');
+  list.replaceChildren();
+
+  getData('lilyNotes').forEach(note => {
+    const box = document.createElement('div');
+    box.className = 'entry';
+
+    const h = document.createElement('h3');
+    h.textContent = '📝 ' + note.title;
+
+    const date = document.createElement('small');
+    date.textContent = note.date;
+
+    const p = document.createElement('p');
+    p.textContent = note.text;
+
+    const del = document.createElement('button');
+    del.className = 'danger';
+    del.textContent = 'Удалить';
+
+    del.onclick = () => {
+      if (confirm('Удалить заметку?')) {
+        putData('lilyNotes',
+          getData('lilyNotes').filter(x => x.id !== note.id));
+        renderNotes();
+      }
+    };
+
+    box.append(h,date,p,del);
+    list.append(box);
+  });
+
+  if (!list.children.length) {
+    list.textContent = 'Тут пока пусто. Добавь первую заметку!';
   }
+}
+
+// МЕЧТЫ
+
+function saveDream() {
+  const text = $('dreamInput').value.trim();
+
+  if (!text) return alert('Напиши свою мечту!');
+
+  const dreams = getData('lilyDreams');
+
+  dreams.unshift({
+    id:Date.now(),
+    text,
+    done:false
+  });
+
+  putData('lilyDreams',dreams);
+  $('dreamInput').value = '';
+  renderDreams();
+}
+
+function renderDreams() {
+  const list = $('dreamList');
+  list.replaceChildren();
+
+  getData('lilyDreams').forEach(dream => {
+    const box = document.createElement('div');
+    box.className = 'entry';
+
+    const check = document.createElement('input');
+    check.type = 'checkbox';
+    check.checked = dream.done;
+    check.style.width = 'auto';
+    check.onchange = () => {
+      const dreams = getData('lilyDreams');
+      const item = dreams.find(x => x.id === dream.id);
+      if (item) item.done = check.checked;
+      putData('lilyDreams',dreams);
+      renderDreams();
+    };
+
+    const label = document.createElement('span');
+    label.textContent = dream.text;
+    if (dream.done) label.style.textDecoration = 'line-through';
+
+    const del = document.createElement('button');
+    del.className = 'danger';
+    del.textContent = 'Удалить';
+    del.onclick = () => {
+      putData('lilyDreams',
+        getData('lilyDreams').filter(x => x.id !== dream.id));
+      renderDreams();
+    };
+
+    box.append(check,label,del);
+    list.append(box);
+  });
+
+  if (!list.children.length) {
+    list.textContent = 'Пусть здесь появятся твои самые красивые мечты ✨';
+  }
+}
+
+// ТЕМЫ
+
+const themes = {
+  pink:['#f8edf2','#fffafd','#694c5c','#ca83a1','#f3dce7','#eedce5'],
+  lily:['#fbf2f3','#fffdfc','#75545e','#c58da0','#f4e3e8','#eddae1'],
+  lavender:['#efedf8','#ffffff','#554e72','#9384c3','#e5e0f3','#ded8ee'],
+  green:['#edf4ed','#ffffff','#49634e','#7fa486','#dcebdd','#d7e5d7'],
+  beige:['#f5efdf','#fffdf6','#6c583e','#b89b6d','#eae0ca','#e8ddc6'],
+  night:['#292735','#393646','#f4eaf5','#a58ac7','#50465f','#5a5068']
 };
 
 function setTheme(name) {
-  const theme = themes[name];
-  if (!theme) return;
+  const t = themes[name];
+  if (!t) return;
 
   const root = document.documentElement;
+  ['--bg','--panel','--text','--accent','--soft','--border']
+    .forEach((key,i) => root.style.setProperty(key,t[i]));
 
-  root.style.setProperty('--bg', theme.bg);
-  root.style.setProperty('--card', theme.card);
-  root.style.setProperty('--text', theme.text);
-  root.style.setProperty('--accent', theme.accent);
-  root.style.setProperty('--soft', theme.soft);
-  root.style.setProperty('--border', theme.border);
-
-  document.getElementById('heroImage').src = theme.image;
-
-  localStorage.setItem('lilyTheme', name);
+  localStorage.setItem('lilyTheme',name);
   localStorage.removeItem('lilyWallpaper');
 }
 
 function changeWallpaper() {
-  const color = document.getElementById('wallpaper').value;
-
-  document.documentElement.style.setProperty('--bg', color);
-  localStorage.setItem('lilyWallpaper', color);
+  const color = $('wallpaper').value;
+  document.documentElement.style.setProperty('--bg',color);
+  localStorage.setItem('lilyWallpaper',color);
 }
 
 function changeName() {
-  const name = document.getElementById('siteName').value.trim();
+  const name = $('siteName').value.trim();
+  if (!name) return alert('Напиши название!');
 
-  if (!name) return alert('Введи название сайта.');
-
-  document.querySelector('header h1').textContent = '♡ ' + name + ' ♡';
-  document.querySelector('footer p').textContent = '♡ ' + name + ' ♡';
-
-  localStorage.setItem('lilyName', name);
+  document.querySelector('.brand h1').textContent = name;
+  document.querySelector('footer').textContent = '♡ ' + name + ' ♡';
+  localStorage.setItem('lilyName',name);
 }
 
-// ЗАГРУЗКА НАСТРОЕК
+// ЗАГРУЗКА
 
 function loadSettings() {
-  const savedTheme = localStorage.getItem('lilyTheme') || 'pink';
-  setTheme(savedTheme);
+  setTheme(localStorage.getItem('lilyTheme') || 'pink');
 
   const wallpaper = localStorage.getItem('lilyWallpaper');
-
   if (wallpaper) {
-    document.documentElement.style.setProperty('--bg', wallpaper);
-    document.getElementById('wallpaper').value = wallpaper;
+    document.documentElement.style.setProperty('--bg',wallpaper);
+    $('wallpaper').value = wallpaper;
   }
 
   const name = localStorage.getItem('lilyName');
-
   if (name) {
-    document.querySelector('header h1').textContent = '♡ ' + name + ' ♡';
-    document.querySelector('footer p').textContent = '♡ ' + name + ' ♡';
-    document.getElementById('siteName').value = name;
+    document.querySelector('.brand h1').textContent = name;
+    $('siteName').value = name;
+    document.querySelector('footer').textContent = '♡ ' + name + ' ♡';
   }
 
   if (localStorage.getItem('lilyPassword')) {
-    document.getElementById('passwordHint').textContent =
-      'Введи свой пароль, чтобы открыть дневник.';
+    $('passwordHint').textContent = 'Введи пароль для входа в дневник.';
   }
 }
 
 loadSettings();
-
 </script>
+
 </body>
 </html>
